@@ -31,7 +31,7 @@ decription: Chọn đúng hình thức liên hệ cho nhu cầu của bạn. T�
         <div>
             <span class="section-label">Đồng hành cùng Mr.TungJohn</span>
             <h2>Ủng hộ hoạt động của TungJohn</h2>
-            <p>Khoản ủng hộ giúp duy trì các giải đấu và những hoạt động của <a href="/leaders#own">Mr.TungJohn</a>.</p>
+            <p>Khoản ủng hộ giúp duy trì các giải đấu và những hoạt động của <a href="/leaders#owner">Mr.TungJohn</a>.</p>
         </div>
     </div>
     <a class="donation-qr" href="/images/tvlt/payment.jpg" target="_blank" rel="noopener noreferrer">

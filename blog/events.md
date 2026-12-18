@@ -20,7 +20,7 @@ permalink: /events/
         {% assign event_posts = site.posts | where: "category", "events" | sort: "date" %}
         {% for post in event_posts %}
         <article class="category-card">
-            <a href="{{ post.url }}" title="{{ post.title }}"><img src="/images/{{ post.id }}.png" class="category-card__image"></a>
+            <a href="{{ post.url }}" title="{{ post.title }}"><img src="/images/{{ post.id | remove_first: '/' }}.png" class="category-card__image" loading="lazy" decoding="async"></a>
             <div class="category-card__content">
                 <div class="post_in4">
                     <div class="category-card__detail">

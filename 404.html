@@ -1,51 +1,259 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="100;url=https://thivualaytot.github.io">
-    <title>Không Tìm Thấy Trang</title>
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://thivualaytot.github.io/css/main.css" rel="stylesheet">
-    <link href="https://thivualaytot.github.io/css/animation.css" rel="stylesheet">
-    <link href="https://cobaohieu.github.io/assets/css/style.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="100;url=https://thivualaytot.github.io">
+  <title>Không tìm thấy trang</title>
+  <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ice: #38bdf8;
+      --ice-soft: #7dd3fc;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(148, 163, 184, .2);
+      --panel: rgba(15, 23, 42, .76);
+    }
 
-    <body>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
-        <header class="top-header">
-        </header>
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--text);
+      font: 400 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 14% 18%, rgba(0, 174, 255, .13), transparent 34rem),
+        radial-gradient(ellipse at 88% 78%, rgba(124, 58, 237, .1), transparent 30rem),
+        linear-gradient(145deg, #02040a, #050914 52%, #070511);
+    }
 
-        <div>
-            <div class="starsec"></div>
-            <div class="starthird"></div>
-            <div class="starfourth"></div>
-            <div class="starfifth"></div>
-        </div>
+    .top-header {
+      position: fixed;
+      z-index: 3;
+      inset: 0 0 auto;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--ice), transparent);
+    }
 
-        <div class="lamp_wrap">
-            <div class="lamp">
-                <div class="cable"></div>
-                <div class="cover"></div>
-                <div class="in-cover">
-                    <div class="bulb"></div>
-                </div>
-                <div class="light"></div>
-            </div>
-        </div>
-        <section class="error">
-        <div class="error__content">
-            <div class="error__message message">
-            <h1 class="message__title">Page Not Found</h1>
-            <p class="message__text">Rất tiếc, trang bạn đang tìm kiếm không có ở đây. Liên kết bạn đã truy cập có thể bị hỏng hoặc không còn tồn tại. Vui lòng thử lại hoặc xem trang khác của chúng tôi.</p>
-            <a href="/leaders">Các quản trị viên</a>
-            </div>
-            <div class="error__nav e-nav">
-            <a href="/" target="_top" class="e-nav__link"></a>
-            </div>
-        </div>
-        </section>
+    .starfield { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+    .starfield::before, .starfield::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 50%;
+      animation: twinkle 5s ease-in-out infinite alternate;
+    }
+    .starfield::before {
+      width: 2px;
+      height: 2px;
+      background: #fff;
+      box-shadow: 9vw 12vh #fff, 18vw 43vh #e0f2fe, 31vw 8vh #fff, 42vw 67vh #bae6fd,
+        55vw 27vh #fff, 68vw 14vh #e0f2fe, 79vw 51vh #fff, 94vw 22vh #bae6fd,
+        7vw 76vh #bae6fd, 23vw 91vh #fff, 37vw 39vh #fff, 49vw 88vh #e0f2fe,
+        61vw 56vh #fff, 73vw 83vh #bae6fd, 87vw 94vh #fff, 96vw 68vh #e0f2fe,
+        13vw 31vh #fff, 28vw 59vh #bae6fd, 45vw 18vh #e0f2fe, 58vw 96vh #fff,
+        82vw 8vh #fff, 91vw 42vh #bae6fd, 4vw 49vh #fff, 35vw 78vh #e0f2fe,
+        66vw 39vh #fff, 76vw 28vh #bae6fd, 17vw 63vh #fff, 52vw 48vh #e0f2fe;
+    }
+    .starfield::after {
+      width: 1px;
+      height: 1px;
+      background: var(--ice-soft);
+      opacity: .7;
+      box-shadow: 5vw 29vh #7dd3fc, 15vw 7vh #fff, 25vw 22vh #7dd3fc, 39vw 91vh #fff,
+        47vw 42vh #7dd3fc, 57vw 9vh #fff, 64vw 74vh #7dd3fc, 71vw 61vh #fff,
+        84vw 35vh #7dd3fc, 98vw 87vh #fff, 11vw 96vh #7dd3fc, 32vw 54vh #fff,
+        44vw 4vh #7dd3fc, 53vw 73vh #fff, 69vw 31vh #7dd3fc, 80vw 98vh #fff,
+        92vw 57vh #7dd3fc, 20vw 80vh #fff, 60vw 45vh #7dd3fc, 3vw 18vh #fff;
+      animation-delay: -2.5s;
+      animation-duration: 7s;
+    }
 
-    </body>
+    .lamp-wrap {
+      position: fixed;
+      z-index: 2;
+      inset: 0 0 auto;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .lamp {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: 50% 0;
+      animation: sway 8s ease-in-out infinite alternate;
+    }
+    .cable {
+      width: 2px;
+      height: clamp(56px, 13vh, 130px);
+      background: linear-gradient(#334155, #94a3b8);
+    }
+    .shade {
+      width: clamp(76px, 17vmin, 120px);
+      height: clamp(38px, 8.5vmin, 60px);
+      background: linear-gradient(160deg, #28649a, #0b1f3a 75%);
+      clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .3));
+    }
+    .bulb {
+      position: relative;
+      z-index: 1;
+      width: clamp(20px, 4.4vmin, 30px);
+      aspect-ratio: 1;
+      margin-top: -8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%, #fff 0 16%, #e0f2fe 42%, var(--ice) 100%);
+      box-shadow: 0 0 18px 6px rgba(56, 189, 248, .58), 0 0 64px 26px rgba(56, 189, 248, .2);
+      animation: glow 4s ease-in-out infinite;
+    }
+    .light {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: min(92vw, 640px);
+      height: min(66vh, 540px);
+      margin-top: -5px;
+      background: linear-gradient(rgba(125, 211, 252, .2), rgba(125, 211, 252, 0));
+      clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+      transform: translateX(-50%);
+      transform-origin: top center;
+      animation: beam 6s ease-in-out infinite alternate;
+    }
 
+    @keyframes twinkle { from { opacity: .3; } to { opacity: .9; } }
+    @keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+    @keyframes glow {
+      50% { opacity: .82; box-shadow: 0 0 24px 8px rgba(56, 189, 248, .72), 0 0 78px 32px rgba(56, 189, 248, .24); }
+    }
+    @keyframes beam {
+      from { transform: translateX(-50%) scaleX(.94); opacity: .65; }
+      to { transform: translateX(-50%) scaleX(1.04); opacity: .95; }
+    }
+
+    .error {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      place-items: center;
+      padding: clamp(180px, 32vh, 280px) 20px 48px;
+    }
+    .error__content {
+      width: min(100%, 620px);
+      padding: clamp(24px, 5vw, 40px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, .84), var(--panel));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .38), inset 0 1px rgba(255, 255, 255, .05);
+      text-align: center;
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      backdrop-filter: blur(12px) saturate(130%);
+    }
+    .message__title {
+      margin: 0 0 12px;
+      font-size: clamp(1.3rem, 4.6vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    .message__title::before {
+      content: "404";
+      display: block;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #fff 10%, var(--ice-soft) 55%, var(--ice));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-size: clamp(4rem, 20vw, 7rem);
+      font-weight: 850;
+      line-height: .95;
+      letter-spacing: -.07em;
+      filter: drop-shadow(0 8px 28px rgba(56, 189, 248, .2));
+    }
+    .message__text { margin: 0 0 16px; color: var(--muted); font-size: clamp(.9rem, 2.9vw, 1rem); }
+    .message a {
+      color: var(--ice-soft);
+      font-weight: 650;
+      text-decoration: underline;
+      text-decoration-color: rgba(125, 211, 252, .4);
+      text-underline-offset: 4px;
+      transition: color .2s ease, text-decoration-color .2s ease;
+    }
+    .message a:hover { color: #fff; text-decoration-color: currentColor; }
+    .e-nav { margin-top: 22px; }
+    .e-nav__link {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 26px;
+      border: 1px solid rgba(56, 189, 248, .5);
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, .2), rgba(14, 165, 233, .1));
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, .12);
+      transition: transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+    }
+    .e-nav__link:hover {
+      transform: translateY(-2px);
+      border-color: var(--ice-soft);
+      background: rgba(56, 189, 248, .28);
+      box-shadow: 0 12px 30px rgba(2, 132, 199, .2);
+    }
+    :where(a):focus-visible {
+      outline: 2px solid var(--ice-soft);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 480px) {
+      .error { padding: 176px 16px 32px; }
+      .error__content { padding: 26px 20px; }
+    }
+    @media (max-height: 520px) {
+      .error { padding: 150px 16px 24px; }
+      .light { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .starfield::before, .starfield::after, .lamp, .bulb, .light { animation: none; }
+      .message a, .e-nav__link { transition: none; }
+      .e-nav__link:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header" aria-hidden="true"></header>
+  <div class="starfield" aria-hidden="true"></div>
+
+  <div class="lamp-wrap" aria-hidden="true">
+    <div class="lamp">
+      <span class="cable"></span>
+      <span class="shade"></span>
+      <span class="bulb"></span>
+      <span class="light"></span>
+    </div>
+  </div>
+
+  <main class="error">
+    <div class="error__content">
+      <h1 class="message__title">Không tìm thấy trang</h1>
+      <p class="message__text">Rất tiếc, trang bạn đang tìm kiếm không có ở đây. Liên kết bạn đã truy cập có thể bị hỏng hoặc không còn tồn tại. Vui lòng thử lại hoặc xem trang khác của chúng tôi.</p>
+      <a href="/leaders">Các quản trị viên</a>
+      <nav class="e-nav" aria-label="Điều hướng">
+        <a href="/" class="e-nav__link">Về trang chủ</a>
+      </nav>
+    </div>
+  </main>
+</body>
 </html>

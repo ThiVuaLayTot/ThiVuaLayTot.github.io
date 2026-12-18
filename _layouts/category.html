@@ -4,6 +4,33 @@
 <head>
     <title>{{ page.title }} - Blog posts - CLB Thí Vua Lấy Tốt</title>
     {% include head.html %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trang chủ",
+          "item": {{ '/' | absolute_url | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Danh mục",
+          "item": {{ '/blog' | absolute_url | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ page.title | jsonify }},
+          "item": {{ page.url | absolute_url | jsonify }}
+        }
+      ]
+    }
+    </script>
+
     <link rel="stylesheet" type="text/css" href="/css/category.css">
 </head>
 
@@ -12,9 +39,14 @@
 
     <div id="section-page">
         <div class="container">
+            <nav aria-label="Breadcrumb"><ul class="breadcrumb">
+                <li><a href="/"><span class="bx bx-home-alt-2"></span>Trang chủ</a></li>
+                <li><a href="/blog">Danh mục</a></li>
+                <li aria-current="page">{{ page.title }}</li>
+            </ul></nav>
             <header>
                 <h1 class="page-title">{{ page.title }}</h1>
-                <p class="page-decription">{{ page.description }} <a href="https://thivualaytot.github.io/atom.xml"><span class="bx bx-rss" title="Atom RSS"></span></a></p>
+                <p class="page-decription">{{ page.description }} <a href="{{ '/atom.xml' | relative_url }}"><span class="bx bx-rss" title="Atom RSS"></span></a></p>
             </header>
 
             <nav class="nav-tabs" aria-label="Danh mục bài viết">
@@ -45,7 +77,7 @@
 
                 {% for post in category_posts %}
                 <article class="category-card">
-                    <a href="{{ post.url }}" title="{{ post.title }}"><img src="/images/{{ post.id }}.png" class="category-card__image"></a>
+                    <a class="category-card__media" href="{{ post.url }}" tabindex="-1" aria-hidden="true"><img src="{% if post.image %}{{ post.image }}{% else %}/images/{{ post.id | remove_first: '/' }}.png{% endif %}" data-fallback-src="/images/tvltlogo.png" alt="" class="category-card__image" width="640" height="360" loading="lazy" decoding="async"></a>
                     <div class="category-card__content">
                         <div class="post_in4">
                             <div class="category-card__detail">
@@ -56,7 +88,7 @@
                         <a href="{{ post.url }}"><h4 class="category-card__title">{{ post.title }}</h4></a>
                         <i class="category-card__description">{{ post.description }}</i>
                         <div class="category-card__footer">
-                            <a href="/{{ post.category }}"class="category-card__tag"><span class="bx bx-purchase-tag-alt"></span> {{ post.tags }}</a>
+                            <a href="/{{ post.category }}" class="category-card__tag"><span class="bx bx-purchase-tag-alt"></span> {{ post.tags }}</a>
                             <a class="category-card__link" href="{{ post.url }}">Xem chi tiết <span aria-hidden="true">→</span></a>
                         </div>
                     </div>
@@ -65,12 +97,11 @@
             </section>
             <br>
             {{ content }}
-            <button id="back-to-top" title="Quay lại đầu trang"><span class="bx bxs-to-top"></span></button>
+            <button type="button" id="back-to-top" title="Quay lại đầu trang" aria-label="Quay lại đầu trang"><span class="bx bxs-to-top" aria-hidden="true"></span></button>
         </div>
     </div>
 
     {% include footer.html %}
-    <script src="/js/main.js"></script>
 </body>
 
 </html>
